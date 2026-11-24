@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>live voice</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='4' fill='%235ec8b0'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+
+    <header class="bar">
+      <div class="bar__left">
+        <span class="mark" aria-hidden="true"></span>
+        <h1>live voice</h1>
+      </div>
+      <div class="bar__right">
+        <span id="status" class="status" data-state="idle">idle</span>
+        <button id="start" class="btn btn--primary" type="button">Start</button>
+        <button id="stop" class="btn" type="button" hidden>Stop</button>
+      </div>
+    </header>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="question" class="question" role="status" aria-live="polite" hidden>
+      <div class="question__body">
+        <span class="question__label">the agent is waiting on you</span>
+        <span id="questionText" class="question__text"></span>
+      </div>
+      <button id="interrupt" class="btn btn--danger" type="button">stop this job</button>
+    </section>
+
+    <main class="layout">
+
+      <section class="panel panel--transcript" aria-label="Transcript">
+        <div class="panel__head">
+          <h2>transcript</h2>
+          <button id="clear" class="btn btn--ghost" type="button">clear</button>
+        </div>
+        <ol id="log" class="log" aria-live="polite"></ol>
+        <p id="empty" class="empty">Nothing yet. Press Start and talk.</p>
+      </section>
+
+      <aside class="panel panel--config" aria-label="Configuration">
+        <div class="panel__head">
+          <h2>config</h2>
+          <span id="saved" class="saved" hidden>saved</span>
+        </div>
+
+        <form id="config" class="config">
+          <label class="field">
+            <span class="field__label">brain session id</span>
+            <span class="field__row">
+              <input id="sessionId" name="sessionId" type="text" spellcheck="false"
+                     placeholder="ses_..." autocomplete="off" />
+              <button id="newSession" class="btn btn--ghost" type="button">new</button>
+            </span>
+            <span class="field__hint">the OpenCode session the voice model talks through</span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">agent</span>
+            <select id="agent" name="agent"></select>
+            <span class="field__hint">used when creating a new session</span>
+          </label>
+
+          <div class="field">
+            <span class="field__label">working directory</span>
+            <span id="workDir" class="field__readonly">…</span>
+            <span class="field__hint">new sessions are created here (server <code>--dir</code>)</span>
+          </div>
+
+          <label class="field">
+            <span class="field__label">voice</span>
+            <select id="voice" name="voice">
+              <option value="marin">marin</option>
+              <option value="alloy">alloy</option>
+              <option value="ash">ash</option>
+              <option value="ballad">ballad</option>
+              <option value="coral">coral</option>
+              <option value="echo">echo</option>
+              <option value="sage">sage</option>
+              <option value="shimmer">shimmer</option>
+              <option value="verse">verse</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">front-of-house instructions</span>
+            <textarea id="instructions" name="instructions" rows="8" spellcheck="false"></textarea>
+            <span class="field__hint">what the voice model believes it is</span>
+          </label>
+
+          <p class="field__hint">changing config takes effect on the next Start.</p>
+        </form>
+      </aside>
+
+    </main>
+
+    <audio id="remote" autoplay playsinline></audio>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
