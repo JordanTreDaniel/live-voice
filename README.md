@@ -28,7 +28,8 @@ Everything you hear is spoken by the voice model — we never synthesise speech.
 ## Run it
 
 ```bash
-cd /Users/jordanc/dev/live-voice
+git clone https://github.com/JordanTreDaniel/live-voice.git
+cd live-voice
 node server.mjs                 # sessions root in this directory
 node server.mjs --dir ~/dev/x   # or root them somewhere explicit
 ```
